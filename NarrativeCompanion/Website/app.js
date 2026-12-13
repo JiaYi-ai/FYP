@@ -23,7 +23,7 @@ function draw(){
 }
 function render(sample,focus){
   const total=counts.reduce((a,b)=>a+b,0);
-  statusLine.textContent=(sample?'Sample · local simulation':'Supabase · fetched '+new Date().toLocaleTimeString())+' · '+total+' first choices';
+  statusLine.textContent=(sample?'Sample · local simulation':'Player results · updated '+new Date().toLocaleTimeString())+' · '+total+' first choices';
   $('rows').replaceChildren();
   selected.choices.forEach((c,i)=>{
     const pct=total?100*counts[i]/total:0;
@@ -54,7 +54,7 @@ async function refresh(){
   $('reload').textContent=sample?'Reset sample':'Refresh';
   if(sample){counts=selected.choices.length===3?[65,25,10]:[38,22];render(true);return}
   counts=[];draw();$('rows').replaceChildren();
-  if(!url||!publishableKey){statusLine.textContent='Supabase is not configured.';return}
+  if(!url||!publishableKey){statusLine.textContent='Player results are not available yet. Select Sample to explore the choices.';return}
   statusLine.textContent='Fetching first choices…';
   try{
     const r=await fetch(url+'/rest/v1/rpc/stats',{method:'POST',signal:AbortSignal.timeout(8000),

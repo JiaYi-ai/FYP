@@ -4,11 +4,11 @@
 <link rel="stylesheet" href="style.css">
 <body><header><a href="index.html"><b><em>⑂</em> Narrative Companion</b></a><nav><a href="index.html">Home</a><a href="games.html">Games</a><a href="statistics.html" aria-current="page">Statistics</a><a href="downloads.html">Downloads</a></nav></header>
 <main><section id="stats"><small>STATISTICS</small><h1>Choice breakdown</h1><div class="filters">
-<label>Story <select id="story"></select></label><label>Node <select id="node"></select></label>
-<label>Source <select id="source"><option>Sample</option><option>Supabase</option></select></label><button id="reload">Reset sample</button></div>
+<label>Story <select id="story"></select></label><label>Decision <select id="node"></select></label>
+<label>Source <select id="source"><option>Sample</option><option>Player results</option></select></label><button id="reload">Reset sample</button></div>
 <article><div><h2 id="promptText"></h2><p id="statusText" role="status"></p><div id="rows"></div></div><div id="ring"><canvas id="chart" aria-hidden="true"></canvas></div></article>
-<p id="help">Use +1 to simulate another player. Changing the story or node resets the sample.</p><p>Version 1.0 · First recorded choice per anonymous account at each node. Timeouts excluded.</p></section>
+<p id="help">Use +1 to simulate another player. Changing the story or decision resets the sample.</p><p>Version 1.0 · Only the first recorded choice per player account counts at each decision. Timeouts are excluded.</p></section>
 </main>
-<footer>Narrative Companion &nbsp; / &nbsp; Unity plugin v0.1</footer>
+<footer>Narrative Companion</footer>
 <script src="data.js"></script><script src="app.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" onload="draw()"></script></body></html>
