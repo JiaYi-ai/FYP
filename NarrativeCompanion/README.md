@@ -3,7 +3,7 @@
 
 ## 本地体验
 
-直接打开 Website/index.html。单页四区，切换故事或节点会重置模拟数据。+1 仅改变本页计数。Chart.js 需要联网，离线仍有进度条和数字。下载包为源码。
+直接打开 Website/index.html。首页、游戏库、统计和下载四个独立页面，切换故事或节点会重置模拟数据。+1 仅改变本页计数。Chart.js 需要联网，离线仍有进度条和数字。下载包为源码。
 
 1. 新建 Unity 2022.3 LTS 的 2D 项目，保留 Main Camera。Package Manager → Add package from disk 选择 Plugin/package.json。Window → TextMeshPro → Import TMP Essential Resources。
 2. 将 Demo 文件夹复制到 Assets。在空对象上添加 StoryDemo 和 NarrativeCompanion，按 Play。建议横屏。游戏按钮使用 IMGUI，辅助面板使用 UGUI/TMP。

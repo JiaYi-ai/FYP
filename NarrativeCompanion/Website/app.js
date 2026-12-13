@@ -4,14 +4,8 @@ const story=$('story'), node=$('node'), source=$('source'), statusLine=$('status
 const tone=name=>getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim();
 const colors=['blue','slate','ink'].map(tone);
 let graph, ticket=0, counts=[], selected;
-games.forEach((g,i)=>{
-  story.add(new Option(g.title,i));
-  const a=document.createElement('a');
-  a.href='#stats';
-  a.innerHTML='<small>'+g.id.toUpperCase()+'</small><h3>'+g.title+'</h3>'+g.nodes.length+' nodes · 2 endings ↗';
-  a.onclick=()=>{story.value=i;switchStory()};
-  $('library').append(a);
-});
+const requested=new URLSearchParams(location.search).get('game');
+games.forEach((g,i)=>story.add(new Option(g.title,i,false,g.id===requested)));
 function switchStory(){
   node.replaceChildren();
   games[story.value].nodes.forEach((n,i)=>{if(n.choices.length)node.add(new Option(n.id,i))});
@@ -34,7 +28,11 @@ function render(sample,focus){
   selected.choices.forEach((c,i)=>{
     const pct=total?100*counts[i]/total:0;
     const row=document.createElement('div');
-    row.textContent=c.label+'  ·  '+counts[i]+'  /  '+(total?pct.toFixed(1)+'%':'—');
+    [c.label,counts[i]+(counts[i]===1?' player':' players'),total?pct.toFixed(1)+'%':'—'].forEach(value=>{
+      const span=document.createElement('span');
+      span.textContent=value;
+      row.append(span);
+    });
     $('rows').append(row);
     if(sample){
       const b=document.createElement('button');
@@ -52,6 +50,7 @@ async function refresh(){
   const request=++ticket,g=games[story.value],sample=source.value==='Sample';
   selected=g.nodes[node.value];
   $('promptText').textContent=selected.line;
+  $('help').hidden=!sample;
   $('reload').textContent=sample?'Reset sample':'Refresh';
   if(sample){counts=selected.choices.length===3?[65,25,10]:[38,22];render(true);return}
   counts=[];draw();$('rows').replaceChildren();
