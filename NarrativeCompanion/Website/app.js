@@ -1,7 +1,8 @@
 const url='', publishableKey='';
 const $=id=>document.getElementById(id);
 const story=$('story'), node=$('node'), source=$('source'), statusLine=$('statusText');
-const colors=['#bdfa85','#a99aff','#74daed'];
+const tone=name=>getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim();
+const colors=['blue','slate','ink'].map(tone);
 let graph, ticket=0, counts=[], selected;
 games.forEach((g,i)=>{
   story.add(new Option(g.title,i));
@@ -22,8 +23,8 @@ function draw(){
   $('ring').hidden=!window.Chart||!counts.some(Boolean);
   if(!$('ring').hidden)graph=new Chart($('chart'),{
     type:'doughnut',data:{labels:selected.choices.map(c=>c.label),
-    datasets:[{data:counts,backgroundColor:colors,borderColor:'#192636',borderWidth:4}]},
-    options:{animation:false,cutout:'68%',plugins:{legend:{display:false}}}
+    datasets:[{data:counts,backgroundColor:colors,borderColor:tone('paper'),hoverBackgroundColor:colors,hoverBorderColor:tone('paper'),borderWidth:4}]},
+    options:{animation:false,cutout:'68%',plugins:{legend:{display:false},tooltip:{backgroundColor:tone('ink'),titleColor:tone('paper'),bodyColor:tone('paper'),displayColors:false}}}
   });
 }
 function render(sample,focus){
@@ -42,7 +43,7 @@ function render(sample,focus){
       row.append(b);if(i===focus)b.focus({preventScroll:true});
     }
     const bar=document.createElement('progress');
-    bar.max=100;bar.value=pct;bar.style.accentColor=colors[i];
+    bar.max=100;bar.value=pct;bar.style.setProperty('--fill',colors[i]);
     bar.setAttribute('aria-label',c.label);row.append(bar);
   });
   draw();
