@@ -1,5 +1,4 @@
-# Narrative Companion · 方案 B / 0.1
-
+# Narrative Companion
 [可编辑的 Figma 统计页与游戏面板](https://www.figma.com/design/25OQ7POJGyXMkeSfjtNlRf)
 
 ## 本地体验
