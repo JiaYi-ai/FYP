@@ -6,29 +6,40 @@
 <main>
 <section id="downloads">
   <h1>Downloads</h1>
+  <p>First game? You’ll need both plugins. Already have the narrative panel? Skip to <a href="#adapters">game adapters</a>.</p>
   <div class="packages">
-    <div>
-      <h2>Narrative Companion</h2>
-      <p>Follow your story path and get hints while you play. One plugin works across supported games.</p>
-      <strong>Player download coming soon</strong>
+    <div id="panel">
+      <h2>Narrative panel</h2>
+      <strong>Download once</strong>
+      <p>This shared plugin displays your story path, hints and choice statistics. Keep the original download to reuse with other games.</p>
+      <span>Panel coming soon</span>
     </div>
-    <div>
-      <h2>Game demos</h2>
-      <p>Investigate a missing film reel, say goodbye at a station or find a beacon across the tidal flats.</p>
-      <strong>Playable demos coming soon</strong>
+    <div id="adapters">
+      <h2>Game adapters</h2>
+      <strong>One per game</strong>
+      <p>Choose the adapter that matches your game. It passes story events to the panel without changing the panel or the game’s content.</p>
+      <ul class="adapters">
+        <li id="detective">The missing reel <span>Coming soon</span></li>
+        <li id="romance">Last platform <span>Coming soon</span></li>
+        <li id="adventure">Salt lantern <span>Coming soon</span></li>
+      </ul>
     </div>
   </div>
-  <a class="secondary" href="games.html">Explore the stories →</a>
 </section>
 <section>
-  <h2>How to add the companion</h2>
+  <h2>Installation</h2>
   <ol>
-    <li>Close the game and open the folder containing its launch file, such as <code>Game.exe</code>.</li>
-    <li>Place the companion plugin alongside that file.</li>
-    <li>Start the game as usual. The companion panel will show your path and hints as you play.</li>
+    <li>Close the game. Open the folder that contains its launch file, such as <code>Game.exe</code>.</li>
+    <li>Copy the narrative panel plugin into that folder. If it’s already there, keep the existing copy.</li>
+    <li>Add the matching game adapter alongside the panel. If asked to replace any files, cancel and check the folder and adapter.</li>
+    <li>Start the game as usual. The panel shows your progress while the game handles your choices.</li>
   </ol>
-  <h3>Using it with another game</h3>
-  <p>Each supported game has a built-in adapter that connects to the same plugin. Place a copy of the plugin in each game’s launch folder.</p>
+  <p>For another game, copy the same panel into that game’s folder and add its own adapter.</p>
+</section>
+<section id="demos">
+  <h2>Game demos</h2>
+  <p>Playable demos are coming soon. You can explore all three stories and their sample results in your browser.</p>
+  <a class="cta" href="games.html">Browse games →</a>
 </section>
 </main>
 <footer>Narrative Companion</footer>
