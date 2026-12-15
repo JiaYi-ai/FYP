@@ -3,11 +3,15 @@
 <title>Narrative Companion · Statistics</title>
 <link rel="stylesheet" href="style.css">
 <body><header><a href="index.html"><b><em>⑂</em> Narrative Companion</b></a><nav><a href="index.html">Home</a><a href="games.html">Games</a><a href="statistics.html" aria-current="page">Statistics</a><a href="downloads.html">Downloads</a></nav></header>
-<main><section id="stats"><small>STATISTICS</small><h1>Choice breakdown</h1><div class="filters">
+<main><section id="stats"><h1>Choice breakdown</h1><p>Find the decision number shown in your game. Options follow the same order as on your screen. You can check the results after you choose.</p>
+<div class="filters">
 <label>Story <select id="story"></select></label><label>Decision <select id="node"></select></label>
-<label>Source <select id="source"><option>Sample</option><option>Player results</option></select></label><button id="reload">Reset sample</button></div>
+<label>Source <select id="source"><option>Sample</option><option>Player results</option></select></label><button id="show" class="cta" aria-controls="results" aria-expanded="false">Show results</button>
+</div>
+<div id="results" hidden>
+<button id="reload">Reset sample</button>
 <article><div><h2 id="promptText"></h2><p id="statusText" role="status"></p><div id="rows"></div></div><div id="ring"><canvas id="chart" aria-hidden="true"></canvas></div></article>
-<p id="help">Use +1 to simulate another player. Changing the story or decision resets the sample.</p><p>Version 1.0 · Only the first recorded choice per player account counts at each decision. Timeouts are excluded.</p></section>
+<p id="help">Use +1 to simulate another player. Changing the story or decision resets the sample.</p><p>Version 1.0 · Only the first recorded choice per player account counts at each decision. Timeouts are excluded.</p></div></section>
 </main>
 <footer>Narrative Companion</footer>
 <script src="data.js"></script><script src="app.js"></script>

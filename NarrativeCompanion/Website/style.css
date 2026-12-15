@@ -45,8 +45,8 @@ section:not(#home) h1{font-size:clamp(36px,5vw,58px)}
 .packages h2,#library h2,#promptText{font-size:26px;line-height:1.22;margin-bottom:16px}
 #library{margin-top:36px}
 #library .story{display:flex;flex-direction:column;align-items:flex-start}
-#library span{margin-top:auto}
-#library .story a:first-of-type{margin-top:20px;font-weight:650}
+
+#library .story a:first-of-type{margin-top:auto;padding-top:16px;font-weight:650}
 .filters{align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:24px}
 .filters label{margin:0}
 .filters select{margin-top:6px}
@@ -85,3 +85,8 @@ li{margin-bottom:16px;max-width:72ch}
   outline-offset: 6px;
   border-radius: 4px;
 }
+
+#show { margin: 0; }
+#show:hover { background: var(--ink); }
+#results[hidden], #ring[hidden] { display: none; }
+#downloads a.cta { color: var(--paper); }
