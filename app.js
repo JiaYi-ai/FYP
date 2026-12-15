@@ -69,7 +69,10 @@ async function refresh() {
   const timeout = setTimeout(() => request.abort(), 8000);
   try {
     const params = new URLSearchParams({game: game.id, node: node.id, version: '1.0'});
-    const response = await fetch('/api/stats?' + params, {cache: 'no-store', signal: request.signal});
+    const origin = location.hostname === 'jiayi-ai.github.io'
+      ? 'https://narrative-companion-fyp.encouragingaisle34.chatgpt.site'
+      : location.origin;
+    const response = await fetch(origin + '/api/stats?' + params, {cache: 'no-store', signal: request.signal});
     if (!response.ok) throw new Error();
     const data = await response.json();
     if (activeRequest === request) render(data.rows);
