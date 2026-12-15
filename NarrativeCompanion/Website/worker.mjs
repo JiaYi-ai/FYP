@@ -55,8 +55,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/choices' || url.pathname === '/api/stats') {
-      try { return await choices(request, url, env); }
-      catch { return json({error:'unavailable'},503); }
+      let response;
+      try { response = await choices(request, url, env); }
+      catch { response = json({error:'unavailable'},503); }
+      if (url.pathname === '/api/stats' && request.method === 'GET') {
+        response.headers.set('Access-Control-Allow-Origin', 'https://jiayi-ai.github.io');
+      }
+      return response;
     }
     const path = url.pathname === '/' ? '/index.html' : url.pathname;
     if (!Object.hasOwn(assets, path)) return new Response('Not found', {status:404});
