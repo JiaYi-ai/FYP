@@ -1,40 +1,55 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Narrative Companion · Downloads</title>
-<link rel="stylesheet" href="style.css">
-<body><header><a href="index.html"><b><em>⑂</em> Narrative Companion</b></a><nav><a href="index.html">Home</a><a href="games.html">Games</a><a href="statistics.html">Statistics</a><a href="downloads.html" aria-current="page">Downloads</a></nav></header>
-<main>
-<section id="downloads">
-  <h1>Downloads</h1>
-  <p>For supported Windows games with the companion connector. Download the panel once, then choose an adapter for each game.</p>
-  <div class="packages">
-    <div id="panel">
-      <h2>Narrative panel</h2>
-      <p>See your route and current choices in a floating panel. Hover for a hint or turn on player percentages.</p>
-      <a class="cta" href="downloads/NarrativePanel.zip" download>Download panel</a>
-      <p>Windows · ZIP</p>
-    </div>
-    <div id="adapters">
-      <h2>Game adapters</h2>
-      <ul class="adapters">
-        <li id="detective">The missing reel <a href="downloads/detective.zip" download aria-label="Download adapter for The missing reel">Download adapter</a></li>
-        <li id="romance">Last platform <a href="downloads/romance.zip" download aria-label="Download adapter for Last platform">Download adapter</a></li>
-        <li id="adventure">Salt lantern <a href="downloads/adventure.zip" download aria-label="Download adapter for Salt lantern">Download adapter</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-<section id="installation">
-  <h2>Installation</h2>
-  <ol>
-    <li>Close the game and open the folder containing its launch file (.exe).</li>
-    <li>Extract the panel and the matching adapter into that folder. Keep the DLL and adapter file next to the game’s launch file.</li>
-    <li>Start the game. Drag the floating button to move it. Click it or press F8 to open or close the panel.</li>
-  </ol>
-  <h3>While you play</h3>
-  <p>Hover over a choice for a hint. Enable Percentages to see first choices from other players. Timers keep running. Between decisions, drag the route to revisit earlier steps.</p>
-  <p>Sharing is optional. If you opt in, the game sends an anonymous installation ID and your confirmed choice at each decision. Viewing percentages works independently.</p>
-</section>
-</main>
-<footer>Narrative Companion</footer>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Narrative Companion · Downloads</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><em aria-hidden="true">⑂</em> Narrative Companion</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="statistics.html">Statistics</a>
+      <a href="downloads.html" aria-current="page">Downloads</a>
+    </nav>
+  </header>
+  <main>
+    <section id="downloads">
+      <h1>Downloads</h1>
+      <p>For supported Windows games. Get the panel once, then download the adapter for each game you play.</p>
+      <div class="packages">
+        <div id="panel">
+          <h2>Narrative panel</h2>
+          <p>Follow your path, hover for a hint and check how other players chose.</p>
+          <a class="cta" href="downloads/NarrativePanel.zip" download>Download panel</a>
+          <p class="note">Windows · ZIP containing NarrativePanel.dll</p>
+        </div>
+        <div id="adapters">
+          <h2>Game adapters</h2>
+          <ul class="adapters">
+            <li id="detective"><span>The Missing Reel</span><a href="downloads/detective.zip" download aria-label="Download adapter for The Missing Reel">Download adapter</a></li>
+            <li id="romance"><span>Last Platform</span><a href="downloads/romance.zip" download aria-label="Download adapter for Last Platform">Download adapter</a></li>
+            <li id="adventure"><span>Salt Lantern</span><a href="downloads/adventure.zip" download aria-label="Download adapter for Salt Lantern">Download adapter</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="installation">
+      <h2>Installation</h2>
+      <ol>
+        <li><b>Open the game folder.</b> Close the game and find its launch file (<code>.exe</code>).</li>
+        <li><b>Extract both ZIP files.</b> Place <code>NarrativePanel.dll</code> and the matching <code>.adapter.json</code> file beside the launch file.</li>
+        <li><b>Start the game.</b> Drag the floating button to move it. Click it or press <kbd>F8</kbd> to open and close the panel.</li>
+      </ol>
+      <h3>While you play</h3>
+      <p>Hover over an option for a hint. Timers keep running. Between decisions, drag the route to revisit earlier steps.</p>
+      <p>Turn on <b>Percentages</b> to compare choices. Sharing is optional. If you opt in, the game sends your confirmed choices and an anonymous installation ID.</p>
+    </section>
+  </main>
+  <footer>Narrative Companion</footer>
+</body>
+</html>

@@ -1,24 +1,70 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Narrative Companion · Games</title>
-<link rel="stylesheet" href="style.css">
-<body><header><a href="index.html"><b><em>⑂</em> Narrative Companion</b></a><nav><a href="index.html">Home</a><a href="games.html" aria-current="page">Games</a><a href="statistics.html">Statistics</a><a href="downloads.html">Downloads</a></nav></header>
-<main><section><small>GAMES</small><h1>Story library</h1><p>Find the adapter for your game or compare choices by decision number. Match the options to their order on your screen.</p>
-<div id="library"><div class="story">
-  <small>DETECTIVE</small><h2>The missing reel</h2><p>The cinema opens in ten minutes. The last reel is gone.</p><p>Timed decisions and witness clues</p>
-  <a href="downloads.html#detective">Find game adapter</a>
-  <a href="statistics.html?game=detective">View statistics</a>
-</div>
-<div class="story">
-  <small>ROMANCE</small><h2>Last platform</h2><p>June is leaving on the midnight train.</p><p>Relationship hints</p>
-  <a href="downloads.html#romance">Find game adapter</a>
-  <a href="statistics.html?game=romance">View statistics</a>
-</div>
-<div class="story">
-  <small>ADVENTURE</small><h2>Salt lantern</h2><p>A beacon glows beyond the tidal flats.</p><p>Exploration hints</p>
-  <a href="downloads.html#adventure">Find game adapter</a>
-  <a href="statistics.html?game=adventure">View statistics</a>
-</div></div>
-<a class="secondary" href="downloads.html#installation">View installation guide</a></section></main>
-<footer>Narrative Companion</footer>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Narrative Companion · Games</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><em aria-hidden="true">⑂</em> Narrative Companion</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="statistics.html">Statistics</a>
+      <a href="downloads.html">Downloads</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h1>Story library</h1>
+      <p>Choose your game to download its adapter or compare player choices.</p>
+      <div id="library">
+        <article class="story" id="detective">
+          <div class="story-copy">
+            <span class="genre">Detective</span>
+            <h2>The Missing Reel</h2>
+            <p>The cinema opens in ten minutes. The last reel is gone.</p>
+            <p class="note">Witness accounts and timed decisions</p>
+          </div>
+          <div class="actions">
+            <a class="outline" href="downloads/detective.zip" download aria-label="Download adapter for The Missing Reel">Download adapter</a>
+            <a href="statistics.html?game=detective" aria-label="View statistics for The Missing Reel">View statistics</a>
+          </div>
+          <div class="cover" data-cover="detective" aria-hidden="true"></div>
+        </article>
+        <article class="story" id="romance">
+          <div class="story-copy">
+            <span class="genre">Romance</span>
+            <h2>Last Platform</h2>
+            <p>June is leaving on the midnight train.</p>
+            <p class="note">Relationship choices</p>
+          </div>
+          <div class="actions">
+            <a class="outline" href="downloads/romance.zip" download aria-label="Download adapter for Last Platform">Download adapter</a>
+            <a href="statistics.html?game=romance" aria-label="View statistics for Last Platform">View statistics</a>
+          </div>
+          <div class="cover" data-cover="romance" aria-hidden="true"></div>
+        </article>
+        <article class="story" id="adventure">
+          <div class="story-copy">
+            <span class="genre">Adventure</span>
+            <h2>Salt Lantern</h2>
+            <p>A beacon glows beyond the tidal flats.</p>
+            <p class="note">Exploration and route choices</p>
+          </div>
+          <div class="actions">
+            <a class="outline" href="downloads/adventure.zip" download aria-label="Download adapter for Salt Lantern">Download adapter</a>
+            <a href="statistics.html?game=adventure" aria-label="View statistics for Salt Lantern">View statistics</a>
+          </div>
+          <div class="cover" data-cover="adventure" aria-hidden="true"></div>
+        </article>
+      </div>
+      <a class="guide-link" href="downloads.html#installation">View installation guide</a>
+    </section>
+  </main>
+  <footer>Narrative Companion</footer>
+</body>
+</html>

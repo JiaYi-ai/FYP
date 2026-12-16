@@ -9,22 +9,20 @@ const requested = new URLSearchParams(location.search).get('game');
 let timer;
 let activeRequest;
 
-function resetResults() {
+function clearResults() {
   clearTimeout(timer);
   activeRequest?.abort();
   activeRequest = null;
-  results.hidden = true;
-  toggle.textContent = 'Show live results';
-  toggle.setAttribute('aria-expanded', 'false');
+  byId('updated').textContent = '';
   byId('rows').replaceChildren();
   byId('ring').hidden = true;
   statusLine.textContent = '';
 }
 
 function chooseStory() {
-  resetResults();
   decision.replaceChildren();
   games[story.value].nodes.forEach((item, index) => decision.add(new Option(item.id, index)));
+  updateSelection();
 }
 
 function render(rows) {
@@ -57,8 +55,9 @@ function render(rows) {
   byId('ring').hidden = !total;
   byId('ring').style.background = total ? 'conic-gradient(' + segments.join(',') + ')' : '';
   byId('total').textContent = total;
-  const count = total ? total + (total === 1 ? ' first choice' : ' first choices') : '0 players · No choices shared yet';
-  statusLine.textContent = count + ' · Updated ' + new Date().toLocaleTimeString();
+  const count = total ? total + (total === 1 ? ' player' : ' players') : '0 players · No choices shared yet';
+  if (statusLine.textContent !== count) statusLine.textContent = count;
+  byId('updated').textContent = 'Updated ' + new Date().toLocaleTimeString();
 }
 
 async function refresh() {
@@ -80,6 +79,7 @@ async function refresh() {
     if (activeRequest !== request) return;
     byId('rows').replaceChildren();
     byId('ring').hidden = true;
+    byId('updated').textContent = '';
     statusLine.textContent = 'Results unavailable. Retrying automatically…';
   } finally {
     clearTimeout(timeout);
@@ -87,19 +87,29 @@ async function refresh() {
   }
 }
 
-games.forEach((game, index) => story.add(new Option(game.title, index, false, game.id === requested)));
-story.onchange = chooseStory;
-decision.onchange = resetResults;
-toggle.onclick = () => {
-  if (!results.hidden) return resetResults();
-  results.hidden = false;
-  toggle.textContent = 'Hide results';
-  toggle.setAttribute('aria-expanded', 'true');
-  byId('promptText').textContent = 'Decision ' + decision.selectedOptions[0].text;
+function updateSelection() {
+  clearResults();
+  if (results.hidden) return;
+  byId('promptText').textContent = story.selectedOptions[0].text + ' · ' + decision.selectedOptions[0].text;
   statusLine.textContent = 'Loading player choices…';
   refresh();
-};
-window.addEventListener('pagehide', resetResults);
+}
+
+function setVisibility(visible) {
+  results.hidden = !visible;
+  toggle.textContent = visible ? 'Hide results' : 'Show live results';
+  toggle.setAttribute('aria-expanded', String(visible));
+  updateSelection();
+}
+
+games.forEach((game, index) => {
+  const title = game.title.replace(/\b\w/g, letter => letter.toUpperCase());
+  story.add(new Option(title, index, false, game.id === requested));
+});
+story.onchange = chooseStory;
+decision.onchange = updateSelection;
+toggle.onclick = () => setVisibility(results.hidden);
+window.addEventListener('pagehide', () => setVisibility(false));
 chooseStory();
 toggle.disabled = false;
 toggle.textContent = 'Show live results';
