@@ -1,18 +1,46 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Narrative Companion · Statistics</title>
-<link rel="stylesheet" href="style.css">
-<body><header><a href="index.html"><b><em>⑂</em> Narrative Companion</b></a><nav><a href="index.html">Home</a><a href="games.html">Games</a><a href="statistics.html" aria-current="page">Statistics</a><a href="downloads.html">Downloads</a></nav></header>
-<main><section id="stats"><h1>Choice breakdown</h1><p>Find the decision number shown in your game. Options follow the same order as on your screen. You can check the results after you choose.</p>
-<div class="filters">
-<label>Story <select id="story"></select></label><label>Decision <select id="node"></select></label>
-<button disabled id="show" class="cta" aria-controls="results" aria-expanded="false">Loading decisions…</button>
-</div>
-<div id="results" hidden>
-
-<article><div><h2 id="promptText"></h2><p id="statusText" role="status"></p><div id="rows"></div></div><div id="ring"><strong id="total"></strong></div></article>
-<p>Updates every 5 seconds. Each installation counts once per decision, using the first confirmed choice shared for that game release. Timeouts are excluded.</p></div></section>
-</main>
-<footer>Narrative Companion</footer>
-<script src="data.js"></script><script src="app.js"></script>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Narrative Companion · Statistics</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><em aria-hidden="true">⑂</em> Narrative Companion</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="statistics.html" aria-current="page">Statistics</a>
+      <a href="downloads.html">Downloads</a>
+    </nav>
+  </header>
+  <main>
+    <section id="stats">
+      <h1>Choice breakdown</h1>
+      <p>Choose a game and the decision number on your screen. Options appear in the same order as in the game.</p>
+      <div class="filters">
+        <label>Game<select id="story"></select></label>
+        <label>Decision<select id="node"></select></label>
+        <button disabled id="show" class="cta" aria-controls="results" aria-expanded="false">Loading…</button>
+      </div>
+      <div id="results" hidden>
+        <article class="breakdown">
+          <div>
+            <h2 id="promptText"></h2>
+            <p id="statusText" role="status"></p>
+            <div id="rows"></div>
+            <div class="note" id="updated"></div>
+          </div>
+          <div id="ring" hidden aria-hidden="true"><strong id="total"></strong></div>
+        </article>
+      </div>
+      <p class="note">Results refresh every 5 seconds. We count the first shared choice per installation at each decision. Timeouts are excluded.</p>
+    </section>
+  </main>
+  <footer>Narrative Companion</footer>
+</body>
+</html>
