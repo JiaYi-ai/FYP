@@ -1,40 +1,61 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Narrative Companion · Downloads</title>
-<link rel="stylesheet" href="style.css">
-<body><header><a href="index.html"><b><em>⑂</em> Narrative Companion</b></a><nav><a href="index.html">Home</a><a href="games.html">Games</a><a href="statistics.html">Statistics</a><a href="downloads.html" aria-current="page">Downloads</a></nav></header>
-<main>
-<section id="downloads">
-  <h1>Downloads</h1>
-  <p>For supported Windows games with the companion connector. Download the panel once, then choose an adapter for each game.</p>
-  <div class="packages">
-    <div id="panel">
-      <h2>Narrative panel</h2>
-      <p>See your route and current choices in a floating panel. Hover for a hint or turn on player percentages.</p>
-      <a class="cta" href="downloads/NarrativePanel.zip" download>Download panel</a>
-      <p>Windows · ZIP</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads · Narrative Companion</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M2 3h9v9H8v3h4v3h2v-3h4v-3h5V9h-3V0h10v9h-3v7h-7v3h-2v4h3v9H11v-9h3v-1h-4v-3H5v-7H2z"/></svg>Narrative Companion</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="statistics.html">Statistics</a>
+      <a href="downloads.html" aria-current="page">Downloads</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Downloads</h1>
+    <p class="intro">For Windows games with the companion connector. You’ll need the panel and one matching adapter.</p>
+    <div class="packages">
+      <section id="panel">
+        <h2>Narrative panel</h2>
+        <p>Download once. Copy the same panel into each supported game’s folder.</p>
+        <a class="primary" href="downloads/NarrativePanel.zip" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v11m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Download panel</a>
+        <p class="note">Windows · ZIP containing NarrativePanel.dll</p>
+      </section>
+      <section id="adapters">
+        <h2>Game adapters</h2>
+        <ul class="adapters">
+          <li id="detective"><span>The Missing Reel</span><a href="downloads/detective.zip" download aria-label="Download adapter for The Missing Reel"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v11m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Adapter ZIP</a></li>
+          <li id="romance"><span>Last Platform</span><a href="downloads/romance.zip" download aria-label="Download adapter for Last Platform"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v11m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Adapter ZIP</a></li>
+          <li id="adventure"><span>Salt Lantern</span><a href="downloads/adventure.zip" download aria-label="Download adapter for Salt Lantern"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v11m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Adapter ZIP</a></li>
+        </ul>
+      </section>
     </div>
-    <div id="adapters">
-      <h2>Game adapters</h2>
-      <ul class="adapters">
-        <li id="detective">The missing reel <a href="downloads/detective.zip" download aria-label="Download adapter for The missing reel">Download adapter</a></li>
-        <li id="romance">Last platform <a href="downloads/romance.zip" download aria-label="Download adapter for Last platform">Download adapter</a></li>
-        <li id="adventure">Salt lantern <a href="downloads/adventure.zip" download aria-label="Download adapter for Salt lantern">Download adapter</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-<section id="installation">
-  <h2>Installation</h2>
-  <ol>
-    <li>Close the game and open the folder containing its launch file (.exe).</li>
-    <li>Extract the panel and the matching adapter into that folder. Keep the DLL and adapter file next to the game’s launch file.</li>
-    <li>Start the game. Drag the floating button to move it. Click it or press F8 to open or close the panel.</li>
-  </ol>
-  <h3>While you play</h3>
-  <p>Hover over a choice for a hint. Enable Percentages to see first choices from other players. Timers keep running. Between decisions, drag the route to revisit earlier steps.</p>
-  <p>Sharing is optional. If you opt in, the game sends an anonymous installation ID and your confirmed choice at each decision. Viewing percentages works independently.</p>
-</section>
-</main>
-<footer>Narrative Companion</footer>
-</body></html>
+    <section id="installation" class="guide">
+      <h2>Installation</h2>
+      <ol>
+        <li>Close the game and open the folder containing its launch file (<code>.exe</code>).</li>
+        <li>Extract both ZIPs into that folder. Place <code>NarrativePanel.dll</code> and the game’s <code>.adapter.json</code> file beside the launch file.</li>
+        <li>Start the game. Click the floating button or press <kbd>F8</kbd> to open the panel. Drag the button to move it.</li>
+      </ol>
+    </section>
+    <section class="guide">
+      <h2>While you play</h2>
+      <div>
+        <p>Hover over a choice for a hint. Timers keep running while you read. Drag the route to look back at earlier decisions.</p>
+        <p>Turn on <b>Percentages</b> to compare choices. Sharing your own choices is optional. If you opt in, the game sends an anonymous installation ID and your confirmed choices.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Narrative Companion</span>
+    <a href="downloads.html#installation">Installation guide</a>
+  </footer>
+</body>
+</html>
