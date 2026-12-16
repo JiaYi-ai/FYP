@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In-game panel preview · Narrative Companion</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#17243b}
+main{width:min(980px,92%);margin:auto;padding:24px 0}
+nav,.foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{border-bottom:1px solid #dbe3ef;padding-bottom:14px}
+a{color:#2154cc;font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font:normal clamp(32px,5vw,48px) Georgia,serif;margin:28px 0 12px;letter-spacing:-.025em}
+p{color:#526784;margin:8px 0 20px;max-width:70ch}
+button{font:inherit;cursor:pointer;border:0;min-height:42px;padding:0 10px;background:none;color:#2154cc}
+.stage{height:clamp(390px,56vh,570px);overflow:hidden;position:relative;isolation:isolate;border-radius:8px;background:linear-gradient(128deg,#304541,#859b93 34%,#b5b5a4 52%,#536b64 80%,#354b48)}
+.stage::before{content:"";position:absolute;inset:-16px;background:repeating-linear-gradient(114deg,transparent 0 72px,#fff8dd36 74px 138px,transparent 140px 150px,#fff8dd21 150px 162px,transparent 162px 296px);filter:blur(5px)}
+#view{position:absolute;width:410px;height:324px;transform-origin:top left;user-select:none;touch-action:none;border-radius:20px;overflow:hidden;box-shadow:0 9px 26px #12251f25;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#view.small{width:62px;height:62px;border-radius:50%}
+canvas{position:absolute;width:100%;height:100%;pointer-events:none}
+#view button,#grip{position:absolute;background:none;padding:0;min-height:0;touch-action:none;border-radius:8px}
+#view button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#close:hover,#switch:hover,#center:hover{background:#f7faf817}
+#view #open,#grip,#pan{cursor:grab}
+#view :active{cursor:grabbing}
+[hidden]{display:none!important}
+.foot{margin-top:12px;font-size:14px}
+.foot span{color:#526784}
+.foot button{font-weight:600}
+aside{border-top:1px solid #dbe3ef;margin-top:16px;padding-top:14px;font-size:14px;color:#526784}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="downloads.html">← Downloads</a><a href="https://raw.githubusercontent.com/JiaYi-ai/demo1/c814d5b58ddaf21b2b72dd36bd8cb1cafaa7b57d/NarrativeCompanion/Downloads/NarrativePanel.zip" download>Download panel</a></nav>
+<h1>How does the panel work?</h1>
+<p>Switch between Choices and Route. Hover or tap for a hint. Press × or F8 to return to the floating button.</p>
+<div class="stage" id="stage">
+<div id="view" role="group" aria-label="Panel preview">
+<canvas id="screen" width="820" height="648" aria-hidden="true"></canvas>
+<div id="grip" style="left:0;top:0;width:250px;height:56px"></div>
+<button id="close" aria-label="Close to floating button" style="left:354px;top:7px;width:44px;height:44px"></button>
+<button id="switch" aria-label="Choices" style="left:255px;top:7px;width:94px;height:44px"></button>
+<button id="pan" aria-label="Route N01, N02, N04. Drag or use arrow keys." style="left:14px;top:75px;width:382px;height:166px"></button>
+<button id="center" aria-label="Center current" style="left:260px;top:270px;width:140px;height:44px"></button>
+<button id="percent" aria-label="Percentages" style="left:18px;top:270px;width:172px;height:44px"></button>
+<button id="open" aria-label="Open panel" style="inset:0"></button>
+</div>
+</div>
+<div class="foot"><span>Drag the title or floating button to move it.</span><button id="reset">Reset preview</button></div>
+<aside>Preview of The Missing Reel · N04. This browser view replays drawing commands from the panel tests. It uses a sample backdrop and does not send choices or load live statistics.</aside>
+</main>
+<script>
+// Draw commands captured by PanelTests from the same renderer as NarrativePanel.dll.
+const frames={"bubble":[[0,1010,246,62,62,"#16231FB3",0,31],[0,1015,251,52,52,"#F7FAF866",1,26],[1,1010,246,62,62,"#F7FAF8FF","NC",17,1,true]],"choices":[[0,0,0,410,324,"#16231FB3",0,20],[0,0,0,410,324,"#F7FAF840",1,20],[1,354,7,44,44,"#D6E3DCFF","×",26,1,false],[1,255,7,94,44,"#D6E3DCFF","Route",14,1,true],[1,181,7,68,44,"#D6E3DCFF","N04",13,0,false],[1,20,7,160,44,"#F7FAF8FF","Key decision",21,0,true],[0,20,262,370,1,"#F7FAF82B",0,0],[0,20,64,370,44,"#F7FAF817",0,9],[1,34,64,342,44,"#F7FAF8FF","Trust the witness",16,0,false],[0,20,115,370,44,"#F7FAF817",0,9],[1,34,115,342,44,"#F7FAF8FF","Ask for details",16,0,false],[0,20,166,370,44,"#F7FAF817",0,9],[1,34,166,342,44,"#F7FAF8FF","Confront the manager",16,0,false],[1,21,215,368,40,"#D6E3DCFF","Hover over a choice for a hint.",14,0,false],[0,20,281,40,22,"#F7FAF83B",0,11],[0,23,284,16,16,"#F7FAF8FF",0,8],[1,71,270,125,44,"#D6E3DCFF","Percentages",14,0,false]],"hint0":[[0,0,0,410,324,"#16231FB3",0,20],[0,0,0,410,324,"#F7FAF840",1,20],[1,354,7,44,44,"#D6E3DCFF","×",26,1,false],[1,255,7,94,44,"#D6E3DCFF","Route",14,1,true],[1,181,7,68,44,"#D6E3DCFF","N04",13,0,false],[1,20,7,160,44,"#F7FAF8FF","Key decision",21,0,true],[0,20,262,370,1,"#F7FAF82B",0,0],[0,20,64,370,44,"#C8DFD1FF",0,9],[1,34,64,342,44,"#19332AFF","Trust the witness",16,0,false],[0,20,115,370,44,"#F7FAF817",0,9],[1,34,115,342,44,"#F7FAF8FF","Ask for details",16,0,false],[0,20,166,370,44,"#F7FAF817",0,9],[1,34,166,342,44,"#F7FAF8FF","Confront the manager",16,0,false],[1,21,215,368,40,"#D6E3DCFF","Take Ada’s account at face value.",14,0,false],[0,20,281,40,22,"#F7FAF83B",0,11],[0,23,284,16,16,"#F7FAF8FF",0,8],[1,71,270,125,44,"#D6E3DCFF","Percentages",14,0,false]],"hint1":[[0,0,0,410,324,"#16231FB3",0,20],[0,0,0,410,324,"#F7FAF840",1,20],[1,354,7,44,44,"#D6E3DCFF","×",26,1,false],[1,255,7,94,44,"#D6E3DCFF","Route",14,1,true],[1,181,7,68,44,"#D6E3DCFF","N04",13,0,false],[1,20,7,160,44,"#F7FAF8FF","Key decision",21,0,true],[0,20,262,370,1,"#F7FAF82B",0,0],[0,20,64,370,44,"#F7FAF817",0,9],[1,34,64,342,44,"#F7FAF8FF","Trust the witness",16,0,false],[0,20,115,370,44,"#C8DFD1FF",0,9],[1,34,115,342,44,"#19332AFF","Ask for details",16,0,false],[0,20,166,370,44,"#F7FAF817",0,9],[1,34,166,342,44,"#F7FAF8FF","Confront the manager",16,0,false],[1,21,215,368,40,"#D6E3DCFF","Separate what Ada saw from what she assumed.",14,0,false],[0,20,281,40,22,"#F7FAF83B",0,11],[0,23,284,16,16,"#F7FAF8FF",0,8],[1,71,270,125,44,"#D6E3DCFF","Percentages",14,0,false]],"hint2":[[0,0,0,410,324,"#16231FB3",0,20],[0,0,0,410,324,"#F7FAF840",1,20],[1,354,7,44,44,"#D6E3DCFF","×",26,1,false],[1,255,7,94,44,"#D6E3DCFF","Route",14,1,true],[1,181,7,68,44,"#D6E3DCFF","N04",13,0,false],[1,20,7,160,44,"#F7FAF8FF","Key decision",21,0,true],[0,20,262,370,1,"#F7FAF82B",0,0],[0,20,64,370,44,"#F7FAF817",0,9],[1,34,64,342,44,"#F7FAF8FF","Trust the witness",16,0,false],[0,20,115,370,44,"#F7FAF817",0,9],[1,34,115,342,44,"#F7FAF8FF","Ask for details",16,0,false],[0,20,166,370,44,"#C8DFD1FF",0,9],[1,34,166,342,44,"#19332AFF","Confront the manager",16,0,false],[1,21,215,368,40,"#D6E3DCFF","Put the question to the manager directly.",14,0,false],[0,20,281,40,22,"#F7FAF83B",0,11],[0,23,284,16,16,"#F7FAF8FF",0,8],[1,71,270,125,44,"#D6E3DCFF","Percentages",14,0,false]],"rates":[[0,0,0,410,324,"#16231FB3",0,20],[0,0,0,410,324,"#F7FAF840",1,20],[1,354,7,44,44,"#D6E3DCFF","×",26,1,false],[1,255,7,94,44,"#D6E3DCFF","Route",14,1,true],[1,181,7,68,44,"#D6E3DCFF","N04",13,0,false],[1,20,7,160,44,"#F7FAF8FF","Key decision",21,0,true],[0,20,262,370,1,"#F7FAF82B",0,0],[0,20,64,370,44,"#F7FAF817",0,9],[1,34,64,264,44,"#F7FAF8FF","Trust the witness",16,0,false],[1,298,64,78,44,"#F7FAF8FF","—",16,2,true],[0,20,115,370,44,"#F7FAF817",0,9],[1,34,115,264,44,"#F7FAF8FF","Ask for details",16,0,false],[1,298,115,78,44,"#F7FAF8FF","—",16,2,true],[0,20,166,370,44,"#F7FAF817",0,9],[1,34,166,264,44,"#F7FAF8FF","Confront the manager",16,0,false],[1,298,166,78,44,"#F7FAF8FF","—",16,2,true],[1,21,215,368,40,"#D6E3DCFF","Hover over a choice for a hint.",14,0,false],[0,20,281,40,22,"#C8DFD1FF",0,11],[0,41,284,16,16,"#19332AFF",0,8],[1,71,270,125,44,"#D6E3DCFF","Percentages",14,0,false],[1,193,270,196,44,"#D6E3DCFF","No choices yet",13,2,false]],"route":[[0,0,0,410,324,"#16231FB3",0,20],[0,0,0,410,324,"#F7FAF840",1,20],[1,354,7,44,44,"#D6E3DCFF","×",26,1,false],[1,255,7,94,44,"#D6E3DCFF","Choices",14,1,true],[1,20,7,226,44,"#F7FAF8FF","Your path",21,0,true],[0,20,262,370,1,"#F7FAF82B",0,0],[0,205,151,2.5,2,"#C8DFD175",0,0],[0,207,150.04001,2.5,2,"#C8DFD175",0,0],[0,209,149.08,2.5,2,"#C8DFD175",0,0],[0,211,148.12,2.5,2,"#C8DFD175",0,0],[0,213,147.16,2.5,2,"#C8DFD175",0,0],[0,215,146.2,2.5,2,"#C8DFD175",0,0],[0,217,145.23999,2.5,2,"#C8DFD175",0,0],[0,219,144.28,2.5,2,"#C8DFD175",0,0],[0,221,143.32,2.5,2,"#C8DFD175",0,0],[0,223,142.36,2.5,2,"#C8DFD175",0,0],[0,225,141.4,2.5,2,"#C8DFD175",0,0],[0,227,140.44,2.5,2,"#C8DFD175",0,0],[0,229,139.48001,2.5,2,"#C8DFD175",0,0],[0,231,138.52,2.5,2,"#C8DFD175",0,0],[0,233,137.56,2.5,2,"#C8DFD175",0,0],[0,235,136.6,2.5,2,"#C8DFD175",0,0],[0,237,135.64,2.5,2,"#C8DFD175",0,0],[0,239,134.68,2.5,2,"#C8DFD175",0,0],[0,241,133.72,2.5,2,"#C8DFD175",0,0],[0,243,132.76001,2.5,2,"#C8DFD175",0,0],[0,245,131.8,2.5,2,"#C8DFD175",0,0],[0,247,130.84,2.5,2,"#C8DFD175",0,0],[0,249,129.88,2.5,2,"#C8DFD175",0,0],[0,251,128.92,2.5,2,"#C8DFD175",0,0],[0,253,127.96,2.5,2,"#C8DFD175",0,0],[0,255,127,2.5,2,"#C8DFD175",0,0],[0,257,126.04,2.5,2,"#C8DFD175",0,0],[0,259,125.08,2.5,2,"#C8DFD175",0,0],[0,261,124.119995,2.5,2,"#C8DFD175",0,0],[0,263,123.16,2.5,2,"#C8DFD175",0,0],[0,265,122.2,2.5,2,"#C8DFD175",0,0],[0,267,121.24,2.5,2,"#C8DFD175",0,0],[0,269,120.28,2.5,2,"#C8DFD175",0,0],[0,271,119.32,2.5,2,"#C8DFD175",0,0],[0,273,118.36,2.5,2,"#C8DFD175",0,0],[0,275,117.4,2.5,2,"#C8DFD175",0,0],[0,277,116.44,2.5,2,"#C8DFD175",0,0],[0,279,115.479996,2.5,2,"#C8DFD175",0,0],[0,281,114.520004,2.5,2,"#C8DFD175",0,0],[0,283,113.56,2.5,2,"#C8DFD175",0,0],[0,285,112.6,2.5,2,"#C8DFD175",0,0],[0,287,111.64,2.5,2,"#C8DFD175",0,0],[0,289,110.68,2.5,2,"#C8DFD175",0,0],[0,291,109.72,2.5,2,"#C8DFD175",0,0],[0,293,108.76,2.5,2,"#C8DFD175",0,0],[0,295,107.8,2.5,2,"#C8DFD175",0,0],[0,296,93,20,20,"#F7FAF88C",0,10],[0,297,94,18,18,"#19332AFF",0,9],[0,205,151,2.5,2,"#C8DFD175",0,0],[0,207,151,2.5,2,"#C8DFD175",0,0],[0,209,151,2.5,2,"#C8DFD175",0,0],[0,211,151,2.5,2,"#C8DFD175",0,0],[0,213,151,2.5,2,"#C8DFD175",0,0],[0,215,151,2.5,2,"#C8DFD175",0,0],[0,217,151,2.5,2,"#C8DFD175",0,0],[0,219,151,2.5,2,"#C8DFD175",0,0],[0,221,151,2.5,2,"#C8DFD175",0,0],[0,223,151,2.5,2,"#C8DFD175",0,0],[0,225,151,2.5,2,"#C8DFD175",0,0],[0,227,151,2.5,2,"#C8DFD175",0,0],[0,229,151,2.5,2,"#C8DFD175",0,0],[0,231,151,2.5,2,"#C8DFD175",0,0],[0,233,151,2.5,2,"#C8DFD175",0,0],[0,235,151,2.5,2,"#C8DFD175",0,0],[0,237,151,2.5,2,"#C8DFD175",0,0],[0,239,151,2.5,2,"#C8DFD175",0,0],[0,241,151,2.5,2,"#C8DFD175",0,0],[0,243,151,2.5,2,"#C8DFD175",0,0],[0,245,151,2.5,2,"#C8DFD175",0,0],[0,247,151,2.5,2,"#C8DFD175",0,0],[0,249,151,2.5,2,"#C8DFD175",0,0],[0,251,151,2.5,2,"#C8DFD175",0,0],[0,253,151,2.5,2,"#C8DFD175",0,0],[0,255,151,2.5,2,"#C8DFD175",0,0],[0,257,151,2.5,2,"#C8DFD175",0,0],[0,259,151,2.5,2,"#C8DFD175",0,0],[0,261,151,2.5,2,"#C8DFD175",0,0],[0,263,151,2.5,2,"#C8DFD175",0,0],[0,265,151,2.5,2,"#C8DFD175",0,0],[0,267,151,2.5,2,"#C8DFD175",0,0],[0,269,151,2.5,2,"#C8DFD175",0,0],[0,271,151,2.5,2,"#C8DFD175",0,0],[0,273,151,2.5,2,"#C8DFD175",0,0],[0,275,151,2.5,2,"#C8DFD175",0,0],[0,277,151,2.5,2,"#C8DFD175",0,0],[0,279,151,2.5,2,"#C8DFD175",0,0],[0,281,151,2.5,2,"#C8DFD175",0,0],[0,283,151,2.5,2,"#C8DFD175",0,0],[0,285,151,2.5,2,"#C8DFD175",0,0],[0,287,151,2.5,2,"#C8DFD175",0,0],[0,289,151,2.5,2,"#C8DFD175",0,0],[0,291,151,2.5,2,"#C8DFD175",0,0],[0,293,151,2.5,2,"#C8DFD175",0,0],[0,295,151,2.5,2,"#C8DFD175",0,0],[0,296,141,20,20,"#F7FAF88C",0,10],[0,297,142,18,18,"#19332AFF",0,9],[0,205,151,2.5,2,"#C8DFD175",0,0],[0,207,151.95999,2.5,2,"#C8DFD175",0,0],[0,209,152.92,2.5,2,"#C8DFD175",0,0],[0,211,153.88,2.5,2,"#C8DFD175",0,0],[0,213,154.84,2.5,2,"#C8DFD175",0,0],[0,215,155.8,2.5,2,"#C8DFD175",0,0],[0,217,156.76001,2.5,2,"#C8DFD175",0,0],[0,219,157.72,2.5,2,"#C8DFD175",0,0],[0,221,158.68,2.5,2,"#C8DFD175",0,0],[0,223,159.64,2.5,2,"#C8DFD175",0,0],[0,225,160.6,2.5,2,"#C8DFD175",0,0],[0,227,161.56,2.5,2,"#C8DFD175",0,0],[0,229,162.51999,2.5,2,"#C8DFD175",0,0],[0,231,163.48,2.5,2,"#C8DFD175",0,0],[0,233,164.44,2.5,2,"#C8DFD175",0,0],[0,235,165.4,2.5,2,"#C8DFD175",0,0],[0,237,166.36,2.5,2,"#C8DFD175",0,0],[0,239,167.32,2.5,2,"#C8DFD175",0,0],[0,241,168.28,2.5,2,"#C8DFD175",0,0],[0,243,169.23999,2.5,2,"#C8DFD175",0,0],[0,245,170.2,2.5,2,"#C8DFD175",0,0],[0,247,171.16,2.5,2,"#C8DFD175",0,0],[0,249,172.12,2.5,2,"#C8DFD175",0,0],[0,251,173.08,2.5,2,"#C8DFD175",0,0],[0,253,174.04001,2.5,2,"#C8DFD175",0,0],[0,255,175,2.5,2,"#C8DFD175",0,0],[0,257,175.95999,2.5,2,"#C8DFD175",0,0],[0,259,176.92,2.5,2,"#C8DFD175",0,0],[0,261,177.88,2.5,2,"#C8DFD175",0,0],[0,263,178.84,2.5,2,"#C8DFD175",0,0],[0,265,179.8,2.5,2,"#C8DFD175",0,0],[0,267,180.76001,2.5,2,"#C8DFD175",0,0],[0,269,181.72,2.5,2,"#C8DFD175",0,0],[0,271,182.68,2.5,2,"#C8DFD175",0,0],[0,273,183.64,2.5,2,"#C8DFD175",0,0],[0,275,184.6,2.5,2,"#C8DFD175",0,0],[0,277,185.56,2.5,2,"#C8DFD175",0,0],[0,279,186.52,2.5,2,"#C8DFD175",0,0],[0,281,187.48,2.5,2,"#C8DFD175",0,0],[0,283,188.44,2.5,2,"#C8DFD175",0,0],[0,285,189.4,2.5,2,"#C8DFD175",0,0],[0,287,190.36,2.5,2,"#C8DFD175",0,0],[0,289,191.32,2.5,2,"#C8DFD175",0,0],[0,291,192.28,2.5,2,"#C8DFD175",0,0],[0,293,193.23999,2.5,2,"#C8DFD175",0,0],[0,295,194.2,2.5,2,"#C8DFD175",0,0],[0,296,189,20,20,"#F7FAF88C",0,10],[0,297,190,18,18,"#19332AFF",0,9],[0,48,107,2,20,"#C8DFD140",0,0],[0,45,102,8,8,"#C8DFD175",0,4],[0,25,127,48,48,"#F7FAF840",0,24],[0,26,128,46,46,"#19332AD4",0,23],[1,17,127,64,48,"#F7FAF8D4","N01",14,1,true],[0,73,150,30,2,"#C8DFD18F",0,0],[0,126,107,2,20,"#C8DFD14C",0,0],[0,123,102,8,8,"#C8DFD18C",0,4],[0,103,127,48,48,"#F7FAF84C",0,24],[0,104,128,46,46,"#19332AFF",0,23],[1,95,127,64,48,"#F7FAF8FF","N02",14,1,true],[0,151,150,30,2,"#C8DFD18F",0,0],[0,174,120,62,62,"#C8DFD13B",0,31],[0,181,127,48,48,"#C8DFD1FF",0,24],[1,160,189,90,28,"#C8DFD1FF","Current",13,1,true],[1,173,127,64,48,"#19332AFF","N04",14,1,true],[1,21,270,205,44,"#D6E3DCFF","Drag to explore your path",13,0,false],[1,260,270,140,44,"#D6E3DCFF","Center current",14,1,true]]};
+const $=id=>document.getElementById(id);
+const view=$('view'),stage=$('stage'),ctx=$('screen').getContext('2d');
+let route=true, small=false, rates=false, hover=-1, pan=0, drag=null, scale=1;
+const clamp=(v,m)=>Math.min(Math.max(0,v),Math.max(0,m));
+const spots={window:null,bubble:null};
+function place(x,y){
+ const left=clamp(x,stage.clientWidth-view.offsetWidth*scale);
+ const top=clamp(y,stage.clientHeight-view.offsetHeight*scale);
+ view.style.left=left+'px';view.style.top=top+'px';
+ spots[small?'bubble':'window']=[left,top];
+}
+function layout(){
+ view.classList.toggle('small',small);
+ scale=small?1:Math.min(1,(stage.clientWidth-20)/410);
+ view.style.transform='scale('+scale+')';
+ const saved=spots[small?'bubble':'window'];
+ const left=small?stage.clientWidth-90:(stage.clientWidth-410*scale)/2;
+ const top=(stage.clientHeight-view.offsetHeight*scale)/2;
+ place(...(saved||[left,top]));
+}
+function draw(){
+ const frame=small?frames.bubble:route?frames.route:rates?frames.rates:frames.choices;
+ ctx.setTransform(1,0,0,1,0,0);
+ ctx.clearRect(0,0,820,648);
+ ctx.scale(small?820/62:2,small?648/62:2);
+ if(small)ctx.translate(-1010,-246);
+ for(const item of frame){
+  let [text,x,y,w,h,color,value,size,align,bold]=item;
+  if(!route&&!small&&hover>=0){
+   const row=64+51*hover;
+   if(y===row) color=text?'#19332AFF':'#C8DFD1FF';
+   if(y===215)value=frames['hint'+hover].find(entry=>entry[0]&&entry[2]===215)[6];
+  }
+  ctx.save();
+  if(route&&!small&&y>65&&y<245){
+   ctx.beginPath();ctx.rect(14,75,382,166);ctx.clip();ctx.translate(pan,0);
+  }
+  if(text){
+   ctx.font=(bold?'bold ':'')+size+'px Arial,sans-serif';
+   ctx.textAlign=['left','center','right'][align];
+   ctx.textBaseline='middle';ctx.fillStyle=color;
+   ctx.fillText(value,x+w*align/2,y+h/2,w);
+  }else{
+   ctx.beginPath();ctx.roundRect(x,y,w,h,size);
+   if(value){ctx.strokeStyle=color;ctx.lineWidth=value;ctx.stroke()}
+   else{ctx.fillStyle=color;ctx.fill()}
+  }
+  ctx.restore();
+ }
+}
+const options=Array.from({length:3},(_,i)=>{
+ const b=document.createElement('button');
+ b.style.cssText='left:20px;width:370px;height:44px;top:'+(64+51*i)+'px';
+ b.setAttribute('aria-label',frames.choices.find(a=>a[0]&&a[2]===64+i*51)[6]+'. '+frames['hint'+i].find(a=>a[0]&&a[2]===215)[6]);
+ b.onpointerenter=b.onfocus=b.onclick=()=>{hover=i;draw()};
+ b.onpointerleave=b.onblur=()=>{hover=-1;draw()};
+ view.appendChild(b);return b;
+});
+function update(){
+ $('open').hidden=!small;
+ for(const id of ['grip','close','switch'])$(id).hidden=small;
+ $('switch').setAttribute('aria-label',route?'Choices':'Route');
+ $('pan').hidden=$('center').hidden=small||!route;
+ $('percent').hidden=small||route;$('percent').setAttribute('aria-pressed',String(rates));
+ for(const b of options)b.hidden=small||route;
+ hover=-1;pan=0;layout();draw();
+}
+function toggle(){
+ small=!small;route=false;update();
+ $(small?'open':'close').focus({preventScroll:true});
+}
+$('close').onclick=toggle;
+$('switch').onclick=()=>{route=!route;update()};
+$('center').onclick=()=>{pan=0;draw()};
+$('percent').onclick=()=>{rates=!rates;update()};
+$('reset').onclick=()=>{spots.window=spots.bubble=null;small=rates=false;route=true;update()};
+$('pan').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pan=clamp(pan+(e.key==='ArrowLeft'?78:-78),156);draw()}};
+let moved=false;
+for(const id of ['grip','open','pan']){
+ const el=$(id);
+ el.onpointerdown=e=>{
+  moved=false;drag=[e.clientX,e.clientY,view.offsetLeft,view.offsetTop,pan];
+  el.setPointerCapture(e.pointerId);
+ };
+ el.onpointermove=e=>{
+  if(!drag||!el.hasPointerCapture(e.pointerId))return;
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+  if(Math.hypot(dx,dy)>4)moved=true;
+  if(!moved)return;
+  if(id==='pan'){pan=clamp(drag[4]+dx/scale,156);draw()}
+  else place(drag[2]+dx,drag[3]+dy);
+ };
+ el.onpointerup=el.onpointercancel=()=>{drag=null};
+}
+$('open').onclick=e=>{if(!moved||e.detail===0)toggle()};
+window.addEventListener('keydown',e=>{if(e.key==='F8'&&!e.repeat){e.preventDefault();toggle()}});
+window.addEventListener('resize',layout);
+update();
+</script>
+</body></html>
