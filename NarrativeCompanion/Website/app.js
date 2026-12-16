@@ -14,11 +14,13 @@ function resetResults() {
   activeRequest?.abort();
   activeRequest = null;
   results.hidden = true;
+  byId('before').hidden = false;
   toggle.textContent = 'Show live results';
   toggle.setAttribute('aria-expanded', 'false');
   byId('rows').replaceChildren();
   byId('ring').hidden = true;
   statusLine.textContent = '';
+  byId('updated').textContent = '';
 }
 
 function chooseStory() {
@@ -58,7 +60,8 @@ function render(rows) {
   byId('ring').style.background = total ? 'conic-gradient(' + segments.join(',') + ')' : '';
   byId('total').textContent = total;
   const count = total ? total + (total === 1 ? ' first choice' : ' first choices') : '0 players · No choices shared yet';
-  statusLine.textContent = count + ' · Updated ' + new Date().toLocaleTimeString();
+  if (statusLine.textContent !== count) statusLine.textContent = count;
+  byId('updated').textContent = 'Updated ' + new Date().toLocaleTimeString();
 }
 
 async function refresh() {
@@ -80,6 +83,7 @@ async function refresh() {
     if (activeRequest !== request) return;
     byId('rows').replaceChildren();
     byId('ring').hidden = true;
+    byId('updated').textContent = '';
     statusLine.textContent = 'Results unavailable. Retrying automatically…';
   } finally {
     clearTimeout(timeout);
@@ -87,15 +91,19 @@ async function refresh() {
   }
 }
 
-games.forEach((game, index) => story.add(new Option(game.title, index, false, game.id === requested)));
+games.forEach((game, index) => {
+  const title = game.title.replace(/\b\w/g, letter => letter.toUpperCase());
+  story.add(new Option(title, index, false, game.id === requested));
+});
 story.onchange = chooseStory;
 decision.onchange = resetResults;
 toggle.onclick = () => {
   if (!results.hidden) return resetResults();
   results.hidden = false;
+  byId('before').hidden = true;
   toggle.textContent = 'Hide results';
   toggle.setAttribute('aria-expanded', 'true');
-  byId('promptText').textContent = 'Decision ' + decision.selectedOptions[0].text;
+  byId('promptText').textContent = story.selectedOptions[0].text + ' · ' + decision.selectedOptions[0].text;
   statusLine.textContent = 'Loading player choices…';
   refresh();
 };
