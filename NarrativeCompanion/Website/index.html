@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Narrative Companion · Home</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="preview.js"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><em aria-hidden="true">⑂</em> Narrative Companion</a>
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M9 17h6v6H9zM1 1h6v6H1zM17 1h6v6h-6zM3 7h2v4h14V7h2v6h-8v4h-2v-4H3z"/>
+      </svg>
+      Narrative Companion
+    </a>
     <nav aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
       <a href="games.html">Games</a>
@@ -20,75 +24,63 @@
   <main>
     <section id="home">
       <div class="intro">
-        <h1>One story.<br><em>Many paths.</em></h1>
-        <p>Get a hint when you need one, trace your route and see what other players chose without revealing the story ahead.</p>
+        <h1>Which <em>path</em><br>did I take?</h1>
+        <p>See your route so far. When a choice appears in the game, hover over an option in the panel for a spoiler-free hint.</p>
         <div class="actions">
           <a class="cta" href="downloads/NarrativePanel.zip" download>Download panel</a>
-          <a href="games.html">Browse games</a>
+          <a href="games.html">Find my game</a>
         </div>
-        <p class="note">Windows · One panel and an adapter for your game</p>
+        <p class="note">Windows · Requires a game adapter</p>
       </div>
-      <div class="preview-space">
-        <div class="preview" id="preview" role="region" aria-label="Interactive panel preview">
-          <div class="panel-top">
-            <strong>Narrative Companion</strong>
-            <button id="minimize" aria-label="Hide panel preview" aria-keyshortcuts="F8">Hide <kbd>F8</kbd></button>
-          </div>
-          <div class="panel-body">
-            <div class="panel-heading">
-              <h2 id="view-title">Salt Lantern · N01</h2>
-              <button id="change-view" aria-controls="decision-view path-view">Your path</button>
-            </div>
-            <div id="decision-view">
-              <p>A beacon glows beyond the tidal flats.</p>
-              <div class="options">
-                <button data-hint="Study the higher ground." aria-pressed="false">Climb the ridge</button>
-                <button data-hint="Watch the water on the flats." aria-pressed="false">Cross the flats</button>
-              </div>
-              <p id="hint" role="status">Hover or tap a choice to see a hint.</p>
-            </div>
-            <div id="path-view" hidden>
-              <svg viewBox="0 0 370 132" role="img" aria-label="You are at decision N01 with two possible paths.">
-                <path d="M24 62H185L280 26H340M185 62L280 98H340" fill="none" stroke="var(--line)" stroke-width="3"/>
-                <g fill="var(--line)">
-                  <circle cx="24" cy="62" r="6"/>
-                  <circle cx="340" cy="26" r="9"/>
-                  <circle cx="340" cy="98" r="9"/>
-                  <circle cx="185" cy="62" r="35"/>
-                </g>
-                <circle cx="185" cy="62" r="29" fill="var(--blue)"/>
-                <g font-weight="600" text-anchor="middle">
-                  <text x="185" y="68" fill="var(--paper)">N01</text>
-                  <text x="185" y="122" fill="var(--blue)">Current</text>
-                </g>
-              </svg>
-              <p>This is the first decision. Your route grows as you play.</p>
-            </div>
-            <div class="panel-bottom">
-              <span>Panel preview</span>
-              <a href="statistics.html?game=adventure">View statistics</a>
-            </div>
-          </div>
+      <figure class="route">
+        <figcaption>Your path <span>Decision N04</span></figcaption>
+        <svg viewBox="0 0 480 210" role="img" aria-label="The blue route leads from N01 through N02 to your current decision, N04. Other branches are unexplored.">
+          <defs>
+            <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+              <rect x="9" y="9" width="2" height="2" fill="var(--line)"/>
+            </pattern>
+          </defs>
+          <rect width="480" height="210" fill="url(#dots)"/>
+          <g fill="none" stroke-linejoin="miter" stroke-width="4">
+            <path stroke="var(--slate)" stroke-dasharray="6 6" stroke-width="2" d="M44 106H96V162H218V106H284M284 106H366V48H434M366 106V164H434"/>
+            <path stroke="var(--blue)" d="M44 106H96V48H218V106H284"/>
+          </g>
+          <g fill="var(--paper)" stroke-width="4">
+            <path stroke="var(--slate)" d="M146 154h16v16h-16zM426 40h16v16h-16zM426 156h16v16h-16z"/>
+            <path stroke="var(--blue)" d="M36 98h16v16H36zM146 40h16v16h-16z"/>
+          </g>
+          <g fill="var(--blue)">
+            <path d="M282 82V34h24v4h12v20h-16v-4h-16v28z"/>
+            <path d="M278 88h12v6h6v6h6v12h-6v6h-6v6h-12v-6h-6v-6h-6v-12h6v-6h6z"/>
+          </g>
+          <path fill="var(--paper)" d="M279 101h10v10h-10z"/>
+          <g text-anchor="middle" fill="var(--ink)">
+            <text x="44" y="143">N01</text>
+            <text x="154" y="85">N02</text>
+            <text x="284" y="150" fill="var(--blue)" font-weight="700">N04</text>
+          </g>
+        </svg>
+        <div class="legend" aria-hidden="true">
+          <span>Visited</span><span>Current</span><span>Unexplored</span>
         </div>
-        <button id="restore" hidden aria-controls="preview" aria-keyshortcuts="F8">Open panel <kbd>F8</kbd></button>
-      </div>
+      </figure>
     </section>
     <section>
-      <h2>How it works</h2>
+      <h2>How do I use it?</h2>
       <div class="steps">
         <div>
           <h3>Get the panel</h3>
-          <p>Download it once and use the same file with every supported game.</p>
+          <p>Download the panel once. Keep a copy for each supported game you play.</p>
           <a href="downloads.html#panel">Panel download</a>
         </div>
         <div>
-          <h3>Choose an adapter</h3>
-          <p>Find your game and put its adapter beside the panel in the game folder.</p>
-          <a href="downloads.html#adapters">Find your adapter</a>
+          <h3>Add the adapter</h3>
+          <p>Choose the adapter for your game. Unzip both files beside the game’s launch file.</p>
+          <a href="downloads.html#adapters">Find my adapter</a>
         </div>
         <div>
-          <h3>Open it in the game</h3>
-          <p>Click the floating button or press <kbd>F8</kbd>. Timers keep running while you read.</p>
+          <h3>Open the panel</h3>
+          <p>Start the game. Click the floating button or press <kbd>F8</kbd> to see your path.</p>
           <a href="downloads.html#installation">Installation guide</a>
         </div>
       </div>

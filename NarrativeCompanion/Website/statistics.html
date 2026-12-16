@@ -10,7 +10,12 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><em aria-hidden="true">⑂</em> Narrative Companion</a>
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M9 17h6v6H9zM1 1h6v6H1zM17 1h6v6h-6zM3 7h2v4h14V7h2v6h-8v4h-2v-4H3z"/>
+      </svg>
+      Narrative Companion
+    </a>
     <nav aria-label="Main">
       <a href="index.html">Home</a>
       <a href="games.html">Games</a>
@@ -20,8 +25,8 @@
   </header>
   <main>
     <section id="stats">
-      <h1>Choice breakdown</h1>
-      <p>Choose a game and the decision number on your screen. Options appear in the same order as in the game.</p>
+      <h1>What did other players choose?</h1>
+      <p>Select your game and the decision number shown in the panel. The options follow the order you see in the game.</p>
       <div class="filters">
         <label>Game<select id="story"></select></label>
         <label>Decision<select id="node"></select></label>
@@ -38,7 +43,7 @@
           <div id="ring" hidden aria-hidden="true"><strong id="total"></strong></div>
         </article>
       </div>
-      <p class="note">Results refresh every 5 seconds. We count the first shared choice per installation at each decision. Timeouts are excluded.</p>
+      <p class="note">Results refresh every 5 seconds. Only the first choice shared from each installation counts for each decision. Timeouts don’t count.</p>
     </section>
   </main>
   <footer>Narrative Companion</footer>
