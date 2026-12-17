@@ -40,7 +40,7 @@
             <li id="detective"><span>The Missing Reel</span><a href="https://raw.githubusercontent.com/JiaYi-ai/demo1/4b9fc00005e866736a50ad9507f143a4253b77ca/NarrativeCompanion/Downloads/The%20Missing%20Reel_Game%20adapters.zip" download="The Missing Reel_Game adapters.zip" aria-label="Download adapter for The Missing Reel">Download adapter</a></li>
             <li id="romance"><span>Last Platform</span><a href="https://raw.githubusercontent.com/JiaYi-ai/demo1/4b9fc00005e866736a50ad9507f143a4253b77ca/NarrativeCompanion/Downloads/Last%20Platform_Game%20adapters.zip" download="Last Platform_Game adapters.zip" aria-label="Download adapter for Last Platform">Download adapter</a></li>
             <li id="adventure"><span>Salt Lantern</span><a href="https://raw.githubusercontent.com/JiaYi-ai/demo1/4b9fc00005e866736a50ad9507f143a4253b77ca/NarrativeCompanion/Downloads/Salt%20Lantern_Game%20adapters.zip" download="Salt Lantern_Game adapters.zip" aria-label="Download adapter for Salt Lantern">Download adapter</a></li>
-            <li id="bear_pizza"><span>Bear With Me: The Pizza Chronicles (Prequel)</span><a href="https://raw.githubusercontent.com/JiaYi-ai/demo1/2842eea25a6544c6642949700c13cb545fadff95/NarrativeCompanion/Downloads/Bear%20With%20Me%20The%20Pizza%20Chronicles%20%28Prequel%29_Game%20adapters.zip" download="Bear With Me The Pizza Chronicles (Prequel)_Game adapters.zip" aria-label="Download adapter for Bear With Me: The Pizza Chronicles (Prequel)">Download adapter</a></li>
+            <li id="bear_pizza"><span>Bear With Me: The Pizza Chronicles (Prequel)</span><a href="https://raw.githubusercontent.com/JiaYi-ai/demo1/e716e8d06be146db0ed2b7a9787d3a9dc86f5555/NarrativeCompanion/Downloads/Bear%20With%20Me%20The%20Pizza%20Chronicles%20%28Prequel%29_Game%20adapters.zip" download="Bear With Me The Pizza Chronicles (Prequel)_Game adapters.zip" aria-label="Download adapter for Bear With Me: The Pizza Chronicles (Prequel)">Download adapter</a></li>
           </ul>
         </div>
       </div>
@@ -54,12 +54,13 @@
         <li><b>Start the game.</b> Drag the floating button to move it. Click it to open the panel. Use × to collapse it, or press <kbd>F8</kbd> to toggle it.</li>
       </ol>
       <h3 id="bear-install">How do I install Bear With Me on Steam?</h3>
-      <p class="note">Windows · 1.01 · Steam build 24360185 · Beta. Local hints and paths only. No uploads or online percentages.</p>
+      <p class="note">Windows · 1.01 · Steam build 24360185 · Beta. Turn on Percentages to compare choices for your exact menu. You can view results without sharing.</p>
       <ol>
         <li>Close the game. In Steam, right-click the game and choose <b>Manage → Browse local files</b>.</li>
         <li>Place <code>NarrativePanel.dll</code> beside <code>BearWithMe.exe</code>. Extract the entire adapter ZIP there. Keep the JSON and <code>NCBear</code> beside the launcher. Add <code>nc_bear.rpy</code> inside the existing <code>game</code> folder. Keep all original files.</li>
-        <li>Launch from Steam in windowed mode and allow the panel. Click NC or press <kbd>F8</kbd>. Under Choices, use the arrows to turn pages. Hold Shift at launch to revisit permissions.</li>
+        <li>Launch from Steam in windowed mode and allow the panel. Click NC or press <kbd>F8</kbd>. Under Choices, use the arrows to turn pages. To share a confirmed choice, opt in at launch. Hold Shift during launch to revisit permissions. Sharing resets when you quit.</li>
       </ol>
+      <p class="note">Updating from the local beta? Close the game and replace the old adapter files, including the script in the game folder. Keep your existing panel DLL.</p>
       <p class="note">To uninstall, close the game and remove the adapter JSON, NCBear folder, game/nc_bear.rpy and game/nc_bear.rpyc. Keep the game folder.</p>
       <h3>How do I explore my path?</h3>
       <p>Open the panel to see your current node in the center. Drag the map in any direction. Nodes fade near the edges and become clearer as you bring them toward the center. Select <b>Center current</b> to return. Each new decision recenters the map.</p>
@@ -67,7 +68,7 @@
       <h3>Will the timer pause?</h3>
       <p>No. The clock keeps running while you read hints or look at your path.</p>
       <h3>Can I compare my choices?</h3>
-      <p>In games with online statistics, turn on <b>Percentages</b> to see how other players chose. Sharing is optional. If you opt in, the game sends your confirmed choices and an anonymous installation ID.</p>
+      <p>In games with online statistics, turn on <b>Percentages</b> to see how other players chose. Sharing is optional. If you opt in, the game sends your confirmed choices and an anonymous installation ID. Bear With Me also sends the available option IDs. No dialogue or save files are sent.</p>
     </section>
   </main>
   <footer>Narrative Companion</footer>

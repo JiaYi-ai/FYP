@@ -254,3 +254,18 @@ ol li::marker { color: var(--blue); font-weight: 650; }
   .route svg { font-size: 22px; }
   #home h1 { font-size: clamp(48px,13.5vw,68px); }
 }
+
+/* Keep choice numbers readable without relying on colour alone. */
+.filters label { min-width: 0; }
+#menuFilter { display: block; max-width: 22rem; margin: -4px 0 24px; }
+#rows > div > span:first-child::before {
+  content: ""; display: inline-block; width: .65em; height: .65em;
+  margin-right: .55em; background: var(--fill); border-radius: 2px;
+}
+#rows > div { margin: 14px 0; }
+#rows > div > span { overflow-wrap: anywhere; }
+#stats select { text-overflow: ellipsis; }
+@media (max-width: 420px) {
+  #rows > div { font-size: 14px; }
+  #rows span:nth-child(3) { font-size: 15px; }
+}
