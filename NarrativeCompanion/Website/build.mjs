@@ -2,7 +2,7 @@ import {existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync} from '
 // In the site checkout the three adapter ZIPs are staged in downloads/.
 // Rebuild from the web repository by fetching the exact demo release.
 
-const release = 'https://raw.githubusercontent.com/JiaYi-ai/demo1/c814d5b58ddaf21b2b72dd36bd8cb1cafaa7b57d/NarrativeCompanion/Downloads/';
+const release = 'https://raw.githubusercontent.com/JiaYi-ai/demo1/6fb7d7bdf1cda577876a0cb7daf5a5435d3f622a/NarrativeCompanion/Downloads/';
 const assets = {};
 const types = {html:'text/html; charset=UTF-8',css:'text/css',js:'text/javascript',zip:'application/zip'};
 for (const path of ['index.html','games.html','downloads.html','statistics.html','data.js','app.js','style.css',
