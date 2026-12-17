@@ -1,18 +1,9 @@
-import {existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs';
-// In the site checkout the three adapter ZIPs are staged in downloads/.
-// Rebuild from the web repository by fetching the exact demo release.
-
-const release = 'https://raw.githubusercontent.com/JiaYi-ai/demo1/6fb7d7bdf1cda577876a0cb7daf5a5435d3f622a/NarrativeCompanion/Downloads/';
+import {readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs';
+// Game downloads are linked directly to a pinned demo1 release.
 const assets = {};
-const types = {html:'text/html; charset=UTF-8',css:'text/css',js:'text/javascript',zip:'application/zip'};
+const types = {html:'text/html; charset=UTF-8',css:'text/css',js:'text/javascript'};
 for (const path of ['index.html','games.html','downloads.html','statistics.html','data.js','app.js','style.css',
-  'panel-preview.html','downloads/detective.zip','downloads/romance.zip','downloads/adventure.zip']) {
-  if (path.startsWith('downloads/') && !existsSync(path)) {
-    const response = await fetch(release + path.slice('downloads/'.length));
-    if (!response.ok) throw new Error('Missing player package: ' + path);
-    mkdirSync('downloads', {recursive: true});
-    writeFileSync(path, new Uint8Array(await response.arrayBuffer()));
-  }
+  'panel-preview.html']) {
   assets['/'+path] = {type:types[path.split('.').pop()], content:readFileSync(path).toString('base64')};
 }
 mkdirSync('dist/server',{recursive:true});
