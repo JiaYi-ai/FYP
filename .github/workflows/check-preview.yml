@@ -1,4 +1,4 @@
-name: Check panel preview
+name: Check player adapter downloads
 on:
   push:
     branches: [panel/preview-check]
@@ -7,47 +7,37 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check download and replay in Chrome
+      - name: Check both download pages and verify adapter filenames
         working-directory: NarrativeCompanion/Website
         run: |
-          curl -fsSL --retry 3 'https://raw.githubusercontent.com/JiaYi-ai/demo1/c814d5b58ddaf21b2b72dd36bd8cb1cafaa7b57d/NarrativeCompanion/Downloads/NarrativePanel.zip' -o "$RUNNER_TEMP/panel.zip"
-          echo 'cb3979efc2bfaadb3025dd73cdfafda5f89a5b89cb8747e687577b5c4ae0c233  '"$RUNNER_TEMP/panel.zip" | sha256sum -c -
           npm install --ignore-scripts --no-save playwright-core@1.55.0
           node --input-type=module <<'JS'
           import { chromium } from 'playwright-core';
+          import { execFileSync } from 'node:child_process';
           import assert from 'node:assert/strict';
           const b=await chromium.launch({channel:'chrome',headless:true});
-          const p=await b.newPage();
-          p.setDefaultTimeout(4000);
-          const errors=[];
-          p.on('pageerror',e=>errors.push(e.message));
-          for(const width of [1240,390,320]){
-            await p.setViewportSize({width,height:920});
-            await p.goto('file://'+process.cwd()+'/panel-preview.html');
-            assert(await p.evaluate(()=>document.body.scrollWidth<=window.innerWidth));
-            assert(await p.locator('#pan').isVisible());
-            await p.focus('#pan');await p.keyboard.press('ArrowLeft');
-            assert.equal(await p.evaluate(()=>pan),78);
-            await p.click('#center');assert.equal(await p.evaluate(()=>pan),0);
-            await p.click('#switch');await p.locator('[aria-label^="Ask for details"]').hover();
-            assert.equal(await p.evaluate(()=>hover),1);
-            if(width===1240)await p.locator('#stage').screenshot({path:'preview.png'});
-            await p.click('#percent');assert.equal(await p.getAttribute('#percent','aria-pressed'),'true');
-            await p.click('#close');assert(await p.isVisible('#open'));
-            await p.click('#open');assert(await p.isVisible('#close'));
-            await p.keyboard.press('F8');assert(await p.isVisible('#open'));
-            await p.keyboard.press('F8');assert(await p.isVisible('#close'));
-            console.log('Preview checks passed',width);
-          }
-          assert.deepEqual(errors,[]);
-          await b.close()
+          const p=await b.newPage({acceptDownloads:true});
+          try{
+            for (const name of ['downloads','games']){
+              await p.goto('file://'+process.cwd()+'/'+name+'.html');
+              const buttons=p.locator('a[download$="_Game adapters.zip"]');
+              assert.equal(await buttons.count(),3);
+              for(const [i,title] of ['The Missing Reel','Last Platform','Salt Lantern'].entries()){
+                const [download]=await Promise.all([p.waitForEvent('download',{timeout:15000}),buttons.nth(i).click()]);
+                const expected=title+'_Game adapters';
+                assert.equal(download.suggestedFilename(),expected+'.zip');
+                assert.equal(await download.failure(),null);
+                const path=await download.path();
+                assert.equal(execFileSync('unzip',['-Z1',path],{encoding:'utf8'}).trim(),expected+'.json');
+                const json=JSON.parse(execFileSync('unzip',['-p',path],{encoding:'utf8'}));
+                assert.equal(json.game,['detective','romance','adventure'][i]);
+                console.log('Passed',name,download.suggestedFilename(),json.game);
+              }
+            }
+          }finally{await b.close()}
           JS
-      - uses: actions/upload-artifact@v4
-        with:
-          name: panel-preview
-          path: NarrativeCompanion/Website/preview.png
